@@ -1,0 +1,50 @@
+﻿@model IEnumerable<Kias_Kar_Kompany.Models.Vehicle>
+
+@{
+    ViewData["Title"] = "Vehicles";
+}
+
+<h1>Vehicles</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New Vehicle</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.VehicleId)</th>
+            <th>@Html.DisplayNameFor(model => model.VehicleName)</th>
+            <th>@Html.DisplayNameFor(model => model.VehicleModel)</th>
+            <th>@Html.DisplayNameFor(model => model.VehiclePrice)</th>
+            <th>@Html.DisplayNameFor(model => model.VehicleType)</th>
+            <th>Manufacturer</th>
+            <th>Image</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.VehicleId)</td>
+                <td>@Html.DisplayFor(modelItem => item.VehicleName)</td>
+                <td>@Html.DisplayFor(modelItem => item.VehicleModel)</td>
+                <td>@item.VehiclePrice.ToString("C")</td>
+                <td>@Html.DisplayFor(modelItem => item.VehicleType)</td>
+                <td>@(item.Manufacturer?.Manufacturer_Name ?? "N/A")</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.VehicleImageURL))
+                    {
+                        <img src="@item.VehicleImageURL" alt="@item.VehicleName" style="height: 50px;" />
+                    }
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.VehicleId" class="btn btn-info btn-sm">Details</a>
+                    <a asp-action="Edit" asp-route-id="@item.VehicleId" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.VehicleId" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
